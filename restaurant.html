@@ -1,0 +1,3311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AURELIA — An intimate fine-dining sanctuary in Mayfair, London. Where seasonal British provenance meets timeless European culinary artistry." />
+  <title>AURELIA | Fine Dining &amp; Tasting Room — Mayfair, London</title>
+
+  <!-- Google Fonts: Cormorant Garamond & Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & LUXURY COLOR PALETTE
+       ========================================================================== */
+    :root {
+      --color-onyx: #11110F;
+      --color-charcoal: #1B1A17;
+      --color-charcoal-soft: #24221E;
+      --color-gold: #C5A46D;
+      --color-gold-antique: #A88B59;
+      --color-ivory: #F5F0E6;
+      --color-beige: #D7CBB8;
+      --color-muted: #8D8981;
+      --color-ivory-muted: #5C5850;
+      --color-error: #C85A53;
+
+      --border-gold-subtle: rgba(197, 164, 109, 0.25);
+      --border-gold-strong: rgba(197, 164, 109, 0.65);
+      --border-dark-subtle: rgba(17, 17, 15, 0.14);
+
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --container-max: 1360px;
+      --container-pad: clamp(1.25rem, 4vw, 4rem);
+      --section-pad-y: clamp(5.5rem, 10vw, 9.5rem);
+
+      --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-smooth: 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      --transition-slow: 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE TYPOGRAPHY
+       ========================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: 16px;
+      background-color: var(--color-onyx);
+      color: var(--color-ivory);
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      font-weight: 300;
+      line-height: 1.75;
+      color: var(--color-ivory);
+      background-color: var(--color-onyx);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select,
+    textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    ul,
+    ol {
+      list-style: none;
+    }
+
+    :focus-visible {
+      outline: 1px solid var(--color-gold);
+      outline-offset: 4px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: var(--container-pad);
+    }
+
+    /* Typography System */
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+      margin-bottom: 1.15rem;
+    }
+
+    .eyebrow--antique {
+      color: var(--color-gold-antique);
+    }
+
+    .heading-display {
+      font-family: var(--font-serif);
+      font-weight: 300;
+      font-size: clamp(2.85rem, 6.4vw, 5.75rem);
+      line-height: 1.06;
+      letter-spacing: -0.01em;
+    }
+
+    .heading-section {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(2.25rem, 4.4vw, 3.85rem);
+      line-height: 1.14;
+      letter-spacing: -0.005em;
+    }
+
+    .heading-section em,
+    .heading-display em {
+      font-style: italic;
+      font-weight: 300;
+    }
+
+    .gold-rule {
+      width: 64px;
+      height: 1px;
+      background-color: var(--color-gold);
+      border: none;
+    }
+
+    .gold-rule--center {
+      margin-inline: auto;
+    }
+
+    /* Buttons (Architectural Luxury) */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      padding: 0.95rem 2.1rem;
+      font-family: var(--font-sans);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      border-radius: 1px;
+      transition: background-color var(--transition-smooth),
+                  color var(--transition-smooth),
+                  border-color var(--transition-smooth),
+                  transform var(--transition-smooth);
+      min-height: 48px;
+    }
+
+    .btn--gold {
+      background-color: var(--color-gold);
+      color: var(--color-onyx);
+      border: 1px solid var(--color-gold);
+    }
+
+    .btn--gold:hover {
+      background-color: var(--color-gold-antique);
+      border-color: var(--color-gold-antique);
+      transform: translateY(-1px);
+    }
+
+    .btn--outline-ivory {
+      background-color: transparent;
+      color: var(--color-ivory);
+      border: 1px solid rgba(245, 240, 230, 0.45);
+    }
+
+    .btn--outline-ivory:hover {
+      border-color: var(--color-gold);
+      color: var(--color-gold);
+      background-color: rgba(197, 164, 109, 0.06);
+    }
+
+    .btn--outline-gold {
+      background-color: transparent;
+      color: var(--color-gold);
+      border: 1px solid var(--border-gold-strong);
+    }
+
+    .btn--outline-gold:hover {
+      background-color: var(--color-gold);
+      color: var(--color-onyx);
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.95s var(--ease-luxury), transform 0.95s var(--ease-luxury);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .reveal-delay-1 { transition-delay: 0.12s; }
+    .reveal-delay-2 { transition-delay: 0.24s; }
+    .reveal-delay-3 { transition-delay: 0.36s; }
+
+    /* ==========================================================================
+       SECTION 01 — LUXURY NAVIGATION
+       ========================================================================== */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 900;
+      padding-block: 1.45rem;
+      background-color: transparent;
+      border-bottom: 1px solid transparent;
+      transition: background-color 0.45s ease, padding 0.45s ease, border-color 0.45s ease;
+    }
+
+    .site-header.is-scrolled {
+      background-color: rgba(17, 17, 15, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      padding-block: 0.95rem;
+      border-bottom-color: var(--border-gold-subtle);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      line-height: 1;
+    }
+
+    .brand-logo__main {
+      font-family: var(--font-serif);
+      font-size: 1.65rem;
+      font-weight: 400;
+      letter-spacing: 0.28em;
+      color: var(--color-ivory);
+    }
+
+    .brand-logo__sub {
+      font-family: var(--font-sans);
+      font-size: 0.56rem;
+      font-weight: 400;
+      letter-spacing: 0.36em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+      margin-top: 0.32rem;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(1.35rem, 2.5vw, 2.4rem);
+    }
+
+    .nav-link {
+      position: relative;
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-ivory);
+      padding-block: 0.38rem;
+      transition: color 0.35s ease;
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--color-gold);
+      transform: scaleX(0);
+      transform-origin: right center;
+      transition: transform 0.4s var(--ease-luxury);
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+      color: var(--color-gold);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after {
+      transform: scaleX(1);
+      transform-origin: left center;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .nav-cta {
+      padding: 0.72rem 1.45rem;
+      font-size: 0.68rem;
+      min-height: 42px;
+    }
+
+    /* Mobile Hamburger Button */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-end;
+      gap: 6px;
+      width: 44px;
+      height: 44px;
+      padding: 8px;
+      z-index: 1002;
+    }
+
+    .hamburger__line {
+      display: block;
+      height: 1px;
+      background-color: var(--color-ivory);
+      transition: transform 0.35s ease, width 0.35s ease, opacity 0.35s ease;
+    }
+
+    .hamburger__line:nth-child(1) { width: 26px; }
+    .hamburger__line:nth-child(2) { width: 18px; }
+    .hamburger__line:nth-child(3) { width: 26px; }
+
+    .hamburger[aria-expanded="true"] .hamburger__line:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    .hamburger[aria-expanded="true"] .hamburger__line:nth-child(2) {
+      opacity: 0;
+    }
+    .hamburger[aria-expanded="true"] .hamburger__line:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+
+    /* Mobile Navigation Drawer */
+    .mobile-drawer {
+      position: fixed;
+      inset: 0;
+      background-color: var(--color-onyx);
+      z-index: 950;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 5rem 2rem 3rem;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.45s var(--ease-luxury), visibility 0.45s ease;
+    }
+
+    .mobile-drawer.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .mobile-drawer__list {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .mobile-drawer__link {
+      position: relative;
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 300;
+      letter-spacing: 0.06em;
+      color: var(--color-ivory);
+      padding-bottom: 0.2rem;
+      transition: color 0.3s ease;
+    }
+
+    .mobile-drawer__link::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      height: 1px;
+      background-color: var(--color-gold);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 0.35s var(--ease-luxury);
+    }
+
+    .mobile-drawer__link:hover,
+    .mobile-drawer__link.active {
+      color: var(--color-gold);
+    }
+
+    .mobile-drawer__link.active::after {
+      transform: scaleX(1);
+    }
+
+    .mobile-drawer__meta {
+      margin-top: 2.25rem;
+      text-align: center;
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+    }
+
+    @media (max-width: 1024px) {
+      .nav-links,
+      .nav-cta {
+        display: none;
+      }
+      .hamburger {
+        display: flex;
+      }
+    }
+
+    /* ==========================================================================
+       SECTION 02 — CINEMATIC HERO
+       ========================================================================== */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8.5rem var(--container-pad) 6rem;
+      background-color: var(--color-onyx);
+      overflow: hidden;
+    }
+
+    .hero__media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero__image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      transform: scale(1.04);
+      animation: heroSlowZoom 18s var(--ease-luxury) forwards;
+    }
+
+    @keyframes heroSlowZoom {
+      from { transform: scale(1.07); }
+      to { transform: scale(1); }
+    }
+
+    .hero__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(17, 17, 15, 0.72) 0%,
+        rgba(17, 17, 15, 0.52) 48%,
+        rgba(17, 17, 15, 0.88) 100%
+      );
+      z-index: 1;
+    }
+
+    .hero__content {
+      position: relative;
+      z-index: 2;
+      max-width: 920px;
+      margin-inline: auto;
+    }
+
+    .hero__eyebrow {
+      opacity: 0;
+      transform: translateY(16px);
+      animation: heroFadeUp 0.9s var(--ease-luxury) 0.15s forwards;
+    }
+
+    .hero__title {
+      color: var(--color-ivory);
+      margin-bottom: 1.5rem;
+      opacity: 0;
+      transform: translateY(22px);
+      animation: heroFadeUp 1.05s var(--ease-luxury) 0.32s forwards;
+    }
+
+    .hero__rule {
+      margin: 0 auto 1.65rem;
+      opacity: 0;
+      transform: scaleX(0.4);
+      animation: heroRuleExpand 0.95s var(--ease-luxury) 0.48s forwards;
+    }
+
+    .hero__subtitle {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+      font-weight: 300;
+      color: var(--color-beige);
+      letter-spacing: 0.02em;
+      margin-bottom: 2.65rem;
+      opacity: 0;
+      transform: translateY(18px);
+      animation: heroFadeUp 1s var(--ease-luxury) 0.58s forwards;
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 1.15rem;
+      opacity: 0;
+      transform: translateY(18px);
+      animation: heroFadeUp 1s var(--ease-luxury) 0.74s forwards;
+    }
+
+    @keyframes heroFadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes heroRuleExpand {
+      to {
+        opacity: 1;
+        transform: scaleX(1);
+      }
+    }
+
+    .hero__scroll {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.62rem;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: var(--color-beige);
+      opacity: 0.78;
+      transition: opacity 0.3s ease, color 0.3s ease;
+    }
+
+    .hero__scroll:hover {
+      opacity: 1;
+      color: var(--color-gold);
+    }
+
+    .hero__scroll-line {
+      width: 1px;
+      height: 36px;
+      background: linear-gradient(to bottom, var(--color-gold), transparent);
+    }
+
+    /* ==========================================================================
+       SECTION 03 — OUR PHILOSOPHY (WARM IVORY EDITORIAL)
+       ========================================================================== */
+    .philosophy {
+      background-color: var(--color-ivory);
+      color: var(--color-onyx);
+      padding-block: var(--section-pad-y);
+    }
+
+    .philosophy__grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: clamp(3rem, 6vw, 6.5rem);
+      align-items: center;
+    }
+
+    .philosophy__visuals {
+      position: relative;
+      padding-bottom: clamp(2.5rem, 5vw, 4.5rem);
+      padding-right: clamp(1.5rem, 4vw, 3.5rem);
+    }
+
+    .philosophy__img-main-wrap {
+      overflow: hidden;
+      background-color: var(--color-beige);
+    }
+
+    .philosophy__img-main {
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      transition: transform var(--transition-slow);
+    }
+
+    .philosophy__visuals:hover .philosophy__img-main {
+      transform: scale(1.03);
+    }
+
+    .philosophy__img-accent-wrap {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      width: 48%;
+      border: 8px solid var(--color-ivory);
+      background-color: var(--color-beige);
+      overflow: hidden;
+    }
+
+    .philosophy__img-accent {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      transition: transform var(--transition-slow);
+    }
+
+    .philosophy__visuals:hover .philosophy__img-accent {
+      transform: scale(1.04);
+    }
+
+    .philosophy__heading {
+      color: var(--color-onyx);
+      margin-bottom: 1.5rem;
+    }
+
+    .philosophy__rule {
+      margin-bottom: 2rem;
+    }
+
+    .philosophy__lead {
+      font-family: var(--font-serif);
+      font-size: clamp(1.3rem, 2vw, 1.55rem);
+      line-height: 1.55;
+      color: var(--color-onyx);
+      margin-bottom: 1.4rem;
+    }
+
+    .philosophy__body {
+      font-size: 0.94rem;
+      line-height: 1.85;
+      color: var(--color-ivory-muted);
+      margin-bottom: 2.25rem;
+    }
+
+    .philosophy__signature {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-dark-subtle);
+    }
+
+    .philosophy__chef-name {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.55rem;
+      color: var(--color-onyx);
+      line-height: 1.2;
+    }
+
+    .philosophy__chef-role {
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--color-gold-antique);
+      margin-top: 0.25rem;
+    }
+
+    @media (max-width: 960px) {
+      .philosophy__grid {
+        grid-template-columns: 1fr;
+      }
+      .philosophy__visuals {
+        max-width: 620px;
+      }
+    }
+
+    /* ==========================================================================
+       SECTION 04 — SIGNATURE COLLECTION (DEEP ONYX)
+       ========================================================================== */
+    .signatures {
+      background-color: var(--color-onyx);
+      color: var(--color-ivory);
+      padding-block: var(--section-pad-y);
+    }
+
+    .section-header-split {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
+      margin-bottom: clamp(3.5rem, 6vw, 5rem);
+    }
+
+    .section-header-split__intro {
+      max-width: 440px;
+      font-size: 0.9rem;
+      color: var(--color-beige);
+      line-height: 1.8;
+    }
+
+    /* Asymmetrical Editorial Grid */
+    .signatures__grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: clamp(2.25rem, 4vw, 3.75rem);
+      align-items: start;
+    }
+
+    .dish-card {
+      position: relative;
+    }
+
+    .dish-card--featured {
+      grid-column: 1 / 8;
+    }
+
+    .dish-card--offset {
+      grid-column: 8 / 13;
+      margin-top: clamp(0rem, 5vw, 4.5rem);
+    }
+
+    .dish-card--third {
+      grid-column: 2 / 7;
+    }
+
+    .dish-card--fourth {
+      grid-column: 7 / 13;
+      margin-top: clamp(0rem, 4vw, 3rem);
+    }
+
+    .dish-card__media {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--color-charcoal);
+      margin-bottom: 1.35rem;
+    }
+
+    .dish-card--featured .dish-card__image {
+      aspect-ratio: 16 / 11;
+    }
+
+    .dish-card--offset .dish-card__image {
+      aspect-ratio: 4 / 5;
+    }
+
+    .dish-card--third .dish-card__image {
+      aspect-ratio: 4 / 4.6;
+    }
+
+    .dish-card--fourth .dish-card__image {
+      aspect-ratio: 16 / 11;
+    }
+
+    .dish-card__image {
+      width: 100%;
+      object-fit: cover;
+      transition: transform 0.9s var(--ease-luxury);
+    }
+
+    .dish-card:hover .dish-card__image {
+      transform: scale(1.045);
+    }
+
+    .dish-card__badge {
+      position: absolute;
+      top: 1.1rem;
+      left: 1.1rem;
+      padding: 0.42rem 0.85rem;
+      background-color: rgba(17, 17, 15, 0.88);
+      border: 1px solid var(--border-gold-strong);
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+    }
+
+    .dish-card__meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .dish-card__category {
+      font-size: 0.66rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+    }
+
+    .dish-card__price {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--color-ivory);
+      letter-spacing: 0.04em;
+    }
+
+    .dish-card__title {
+      font-family: var(--font-serif);
+      font-size: clamp(1.55rem, 2.2vw, 2rem);
+      font-weight: 400;
+      color: var(--color-ivory);
+      margin-bottom: 0.55rem;
+      line-height: 1.22;
+    }
+
+    .dish-card__desc {
+      font-size: 0.88rem;
+      color: var(--color-muted);
+      line-height: 1.75;
+      max-width: 52ch;
+    }
+
+    @media (max-width: 900px) {
+      .signatures__grid {
+        grid-template-columns: 1fr;
+      }
+      .dish-card--featured,
+      .dish-card--offset,
+      .dish-card--third,
+      .dish-card--fourth {
+        grid-column: 1 / -1;
+        margin-top: 0;
+      }
+      .dish-card__image {
+        aspect-ratio: 16 / 11 !important;
+      }
+    }
+
+    /* ==========================================================================
+       SECTION 05 — THE MENU (MIDNIGHT CHARCOAL INTERACTIVE PRINTED MENU)
+       ========================================================================== */
+    .menu-section {
+      background-color: var(--color-charcoal);
+      color: var(--color-ivory);
+      padding-block: var(--section-pad-y);
+      border-top: 1px solid var(--border-gold-subtle);
+      border-bottom: 1px solid var(--border-gold-subtle);
+    }
+
+    .menu-header {
+      text-align: center;
+      max-width: 680px;
+      margin-inline: auto;
+      margin-bottom: 3rem;
+    }
+
+    .menu-header__rule {
+      margin: 1.5rem auto;
+    }
+
+    .menu-header__note {
+      font-size: 0.88rem;
+      color: var(--color-beige);
+    }
+
+    /* Category Filter Tabs */
+    .menu-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.5rem 2.1rem;
+      padding-bottom: 1.5rem;
+      margin-bottom: 3.5rem;
+      border-bottom: 1px solid var(--border-gold-subtle);
+    }
+
+    .menu-tab {
+      position: relative;
+      padding: 0.65rem 0.25rem;
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      transition: color 0.3s ease;
+      min-height: 44px;
+    }
+
+    .menu-tab::after {
+      content: '';
+      position: absolute;
+      left: 0;
+      bottom: -1.55rem;
+      width: 100%;
+      height: 1px;
+      background-color: var(--color-gold);
+      transform: scaleX(0);
+      transition: transform 0.35s var(--ease-luxury);
+    }
+
+    .menu-tab:hover,
+    .menu-tab.is-active {
+      color: var(--color-gold);
+    }
+
+    .menu-tab.is-active::after {
+      transform: scaleX(1);
+    }
+
+    /* Printed Fine-Dining Menu Layout */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      column-gap: clamp(3rem, 6vw, 5.5rem);
+      row-gap: 2.25rem;
+    }
+
+    .menu-item {
+      padding-bottom: 1.65rem;
+      border-bottom: 1px solid rgba(215, 203, 184, 0.11);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .menu-item.is-hidden {
+      display: none;
+    }
+
+    .menu-item__top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .menu-item__name {
+      font-family: var(--font-serif);
+      font-size: 1.42rem;
+      font-weight: 400;
+      color: var(--color-ivory);
+      line-height: 1.25;
+    }
+
+    .menu-item__leader {
+      flex: 1;
+      border-bottom: 1px dotted rgba(197, 164, 109, 0.3);
+      margin-inline: 0.5rem;
+      transform: translateY(-4px);
+    }
+
+    .menu-item__price {
+      font-family: var(--font-serif);
+      font-size: 1.28rem;
+      color: var(--color-gold);
+      white-space: nowrap;
+    }
+
+    .menu-item__desc {
+      font-size: 0.86rem;
+      color: var(--color-muted);
+      line-height: 1.7;
+      margin-bottom: 0.55rem;
+    }
+
+    .menu-item__tags {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .menu-item__course {
+      font-size: 0.62rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-beige);
+    }
+
+    .diet-badge {
+      display: inline-block;
+      padding: 0.12rem 0.48rem;
+      border: 1px solid var(--border-gold-subtle);
+      font-size: 0.6rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+    }
+
+    .menu-footer {
+      margin-top: 3.75rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.25rem;
+      text-align: center;
+    }
+
+    .menu-legend {
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      color: var(--color-muted);
+    }
+
+    @media (max-width: 860px) {
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+      .menu-tabs {
+        gap: 0.25rem 1.25rem;
+      }
+      .menu-tab::after {
+        bottom: 0;
+      }
+    }
+
+    /* ==========================================================================
+       SECTION 06 — THE EXPERIENCE (FULL-WIDTH CINEMATIC BANNER)
+       ========================================================================== */
+    .experience {
+      position: relative;
+      padding-block: clamp(6.5rem, 12vw, 11rem);
+      background-color: var(--color-onyx);
+      color: var(--color-ivory);
+      overflow: hidden;
+    }
+
+    .experience__bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .experience__bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .experience__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(17, 17, 15, 0.82) 0%,
+        rgba(17, 17, 15, 0.72) 50%,
+        rgba(17, 17, 15, 0.88) 100%
+      );
+      z-index: 1;
+    }
+
+    .experience__inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    .experience__top {
+      max-width: 780px;
+      margin-bottom: clamp(3.5rem, 6vw, 5.5rem);
+    }
+
+    .experience__headline {
+      margin-bottom: 1.5rem;
+    }
+
+    .experience__statement {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: clamp(1.25rem, 2.1vw, 1.55rem);
+      color: var(--color-beige);
+      line-height: 1.6;
+    }
+
+    .pillars-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2rem;
+      padding-top: 2.75rem;
+      border-top: 1px solid var(--border-gold-subtle);
+    }
+
+    .pillar {
+      padding-right: 1rem;
+    }
+
+    .pillar__num {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      color: var(--color-gold);
+      margin-bottom: 0.85rem;
+    }
+
+    .pillar__title {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      font-weight: 400;
+      color: var(--color-ivory);
+      margin-bottom: 0.65rem;
+      line-height: 1.25;
+    }
+
+    .pillar__text {
+      font-size: 0.84rem;
+      color: var(--color-beige);
+      line-height: 1.75;
+    }
+
+    @media (max-width: 1024px) {
+      .pillars-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2.5rem 2rem;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .pillars-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       SECTION 07 — CULINARY GALLERY (WARM IVORY MASONRY + LIGHTBOX)
+       ========================================================================== */
+    .gallery-section {
+      background-color: var(--color-ivory);
+      color: var(--color-onyx);
+      padding-block: var(--section-pad-y);
+    }
+
+    .gallery-section .section-header-split__intro {
+      color: var(--color-ivory-muted);
+    }
+
+    .gallery-masonry {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: 220px;
+      gap: clamp(1rem, 2vw, 1.65rem);
+    }
+
+    .gallery-item {
+      position: relative;
+      overflow: hidden;
+      background-color: var(--color-beige);
+      cursor: pointer;
+    }
+
+    /* Asymmetrical Editorial Placement for 7 Curated Images */
+    .gallery-item:nth-child(1) { grid-column: 1 / 6; grid-row: span 2; }
+    .gallery-item:nth-child(2) { grid-column: 6 / 9; grid-row: span 1; }
+    .gallery-item:nth-child(3) { grid-column: 9 / 13; grid-row: span 2; }
+    .gallery-item:nth-child(4) { grid-column: 6 / 9; grid-row: span 2; }
+    .gallery-item:nth-child(5) { grid-column: 1 / 6; grid-row: span 1; }
+    .gallery-item:nth-child(6) { grid-column: 9 / 13; grid-row: span 1; }
+    .gallery-item:nth-child(7) { grid-column: 1 / 13; grid-row: span 1; }
+
+    .gallery-item__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.85s var(--ease-luxury);
+    }
+
+    .gallery-item:hover .gallery-item__img,
+    .gallery-item:focus-visible .gallery-item__img {
+      transform: scale(1.05);
+    }
+
+    .gallery-item__caption {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem;
+      background: linear-gradient(to top, rgba(17, 17, 15, 0.82), transparent 55%);
+      color: var(--color-ivory);
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .gallery-item:hover .gallery-item__caption,
+    .gallery-item:focus-visible .gallery-item__caption {
+      opacity: 1;
+    }
+
+    .gallery-item__tag {
+      font-size: 0.62rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+      margin-bottom: 0.25rem;
+    }
+
+    .gallery-item__title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+    }
+
+    @media (max-width: 900px) {
+      .gallery-masonry {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 240px;
+      }
+      .gallery-item:nth-child(n) {
+        grid-column: span 1;
+        grid-row: span 1;
+      }
+      .gallery-item:nth-child(1),
+      .gallery-item:nth-child(7) {
+        grid-column: span 2;
+      }
+    }
+
+    @media (max-width: 540px) {
+      .gallery-masonry {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 260px;
+      }
+      .gallery-item:nth-child(n) {
+        grid-column: span 1;
+      }
+    }
+
+    /* ==========================================================================
+       SECTION 08 — GUEST TESTIMONIALS (DEEP ONYX CAROUSEL)
+       ========================================================================== */
+    .testimonials {
+      background-color: var(--color-onyx);
+      color: var(--color-ivory);
+      padding-block: var(--section-pad-y);
+      text-align: center;
+    }
+
+    .testimonials__wrap {
+      max-width: 820px;
+      margin-inline: auto;
+    }
+
+    .testimonial-stage {
+      position: relative;
+      min-height: 270px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2.5rem;
+    }
+
+    .testimonial-slide {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      animation: testimonialFade 0.65s var(--ease-luxury);
+    }
+
+    .testimonial-slide.is-active {
+      display: flex;
+    }
+
+    @keyframes testimonialFade {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .testimonial-stars {
+      display: flex;
+      gap: 0.45rem;
+      color: var(--color-gold);
+      font-size: 0.95rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .testimonial-quote {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-weight: 300;
+      font-size: clamp(1.45rem, 2.7vw, 2.15rem);
+      line-height: 1.5;
+      color: var(--color-ivory);
+      margin-bottom: 2rem;
+    }
+
+    .testimonial-author {
+      font-size: 0.74rem;
+      font-weight: 500;
+      letter-spacing: 0.26em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+    }
+
+    .testimonial-origin {
+      font-size: 0.76rem;
+      color: var(--color-muted);
+      margin-top: 0.35rem;
+    }
+
+    .testimonial-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.75rem;
+      margin-top: 2.75rem;
+    }
+
+    .testimonial-btn {
+      width: 46px;
+      height: 46px;
+      border: 1px solid var(--border-gold-subtle);
+      color: var(--color-ivory);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.3s ease, color 0.3s ease, background-color 0.3s ease;
+    }
+
+    .testimonial-btn:hover {
+      border-color: var(--color-gold);
+      color: var(--color-gold);
+      background-color: rgba(197, 164, 109, 0.08);
+    }
+
+    .testimonial-dots {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+    }
+
+    .testimonial-dot {
+      width: 24px;
+      height: 2px;
+      background-color: rgba(141, 137, 129, 0.35);
+      transition: background-color 0.3s ease, width 0.3s ease;
+    }
+
+    .testimonial-dot.is-active {
+      width: 38px;
+      background-color: var(--color-gold);
+    }
+
+    /* ==========================================================================
+       SECTION 09 — PRIVATE DINING & RESERVATIONS (WARM IVORY)
+       ========================================================================== */
+    .reservations {
+      background-color: var(--color-ivory);
+      color: var(--color-onyx);
+      padding-block: var(--section-pad-y);
+    }
+
+    .reservations__grid {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: clamp(3rem, 6vw, 6rem);
+      align-items: start;
+    }
+
+    .reservations__intro {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.4rem;
+      color: var(--color-ivory-muted);
+      margin-block: 1.25rem 1.75rem;
+      line-height: 1.55;
+    }
+
+    .reservations__details {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--border-dark-subtle);
+      font-size: 0.88rem;
+      color: var(--color-ivory-muted);
+    }
+
+    .reservations__details strong {
+      display: block;
+      font-family: var(--font-sans);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--color-onyx);
+      margin-bottom: 0.25rem;
+    }
+
+    /* Bespoke Luxury Form */
+    .res-form {
+      background-color: #EFE9DC;
+      border: 1px solid rgba(168, 139, 89, 0.3);
+      padding: clamp(1.75rem, 4vw, 3.25rem);
+    }
+
+    .res-form__row {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .form-group--full {
+      margin-bottom: 1.5rem;
+    }
+
+    .form-label {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--color-onyx);
+      margin-bottom: 0.55rem;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 0.85rem 1rem;
+      background-color: var(--color-ivory);
+      border: 1px solid rgba(17, 17, 15, 0.22);
+      border-radius: 1px;
+      font-size: 0.9rem;
+      color: var(--color-onyx);
+      transition: border-color 0.3s ease, background-color 0.3s ease;
+      min-height: 48px;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--color-gold-antique);
+      background-color: #FAF7F0;
+    }
+
+    .form-control.has-error {
+      border-color: var(--color-error);
+    }
+
+    .form-error {
+      font-size: 0.74rem;
+      color: var(--color-error);
+      margin-top: 0.4rem;
+      min-height: 1.1em;
+    }
+
+    .res-form__disclaimer {
+      margin-top: 1.35rem;
+      padding: 0.9rem 1rem;
+      border-left: 2px solid var(--color-gold-antique);
+      background-color: rgba(168, 139, 89, 0.08);
+      font-size: 0.78rem;
+      line-height: 1.65;
+      color: var(--color-ivory-muted);
+    }
+
+    /* Confirmation Card */
+    .res-confirmation {
+      display: none;
+      padding: 2.5rem;
+      background-color: var(--color-onyx);
+      color: var(--color-ivory);
+      border: 1px solid var(--color-gold);
+    }
+
+    .res-confirmation.is-visible {
+      display: block;
+      animation: testimonialFade 0.6s var(--ease-luxury);
+    }
+
+    .res-confirmation__title {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 400;
+      margin-bottom: 0.85rem;
+    }
+
+    .res-confirmation__summary {
+      margin-block: 1.5rem;
+      padding-block: 1.25rem;
+      border-block: 1px solid var(--border-gold-subtle);
+      font-size: 0.88rem;
+      color: var(--color-beige);
+      line-height: 1.85;
+    }
+
+    .res-confirmation__note {
+      font-size: 0.78rem;
+      color: var(--color-muted);
+      margin-bottom: 1.75rem;
+    }
+
+    @media (max-width: 920px) {
+      .reservations__grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .res-form__row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       SECTION 10 — VISIT US (MIDNIGHT CHARCOAL)
+       ========================================================================== */
+    .visit-section {
+      background-color: var(--color-charcoal);
+      color: var(--color-ivory);
+      padding-block: var(--section-pad-y);
+      border-top: 1px solid var(--border-gold-subtle);
+    }
+
+    .visit__grid {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: clamp(3rem, 6vw, 5.5rem);
+      align-items: center;
+    }
+
+    .visit__list {
+      margin-top: 2.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .visit__item-label {
+      display: block;
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+      margin-bottom: 0.35rem;
+    }
+
+    .visit__item-value {
+      font-size: 0.94rem;
+      color: var(--color-beige);
+      line-height: 1.7;
+    }
+
+    .visit__item-value a {
+      transition: color 0.3s ease;
+    }
+
+    .visit__item-value a:hover {
+      color: var(--color-gold);
+    }
+
+    .visit__social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-top: 2.25rem;
+    }
+
+    /* Dark Architectural Map Container */
+    .map-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background-color: var(--color-onyx);
+      border: 1px solid var(--border-gold-subtle);
+      overflow: hidden;
+    }
+
+    .map-frame iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      filter: grayscale(100%) invert(92%) contrast(88%);
+      opacity: 0.85;
+    }
+
+    .map-card-overlay {
+      position: absolute;
+      bottom: 1.25rem;
+      left: 1.25rem;
+      right: 1.25rem;
+      padding: 1.15rem 1.4rem;
+      background-color: rgba(17, 17, 15, 0.94);
+      border: 1px solid var(--border-gold-strong);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .map-card-overlay__title {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      color: var(--color-ivory);
+    }
+
+    .map-card-overlay__sub {
+      font-size: 0.76rem;
+      color: var(--color-muted);
+    }
+
+    @media (max-width: 920px) {
+      .visit__grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       SECTION 11 — LUXURY FOOTER (DEEP ONYX)
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--color-onyx);
+      color: var(--color-ivory);
+      padding-top: clamp(4.5rem, 8vw, 6.5rem);
+      padding-bottom: 2.75rem;
+      border-top: 1px solid var(--border-gold-subtle);
+    }
+
+    .footer__grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr 1fr 1fr;
+      gap: clamp(2.5rem, 5vw, 4rem);
+      padding-bottom: 4rem;
+    }
+
+    .footer__philosophy {
+      margin-top: 1.35rem;
+      max-width: 34ch;
+      font-size: 0.86rem;
+      color: var(--color-muted);
+      line-height: 1.85;
+    }
+
+    .footer__heading {
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+      margin-bottom: 1.35rem;
+    }
+
+    .footer__links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      font-size: 0.86rem;
+      color: var(--color-beige);
+    }
+
+    .footer__links a:hover {
+      color: var(--color-gold);
+    }
+
+    .footer__bottom {
+      padding-top: 2rem;
+      border-top: 1px solid var(--border-gold-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      font-size: 0.76rem;
+      color: var(--color-muted);
+    }
+
+    .back-to-top {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.68rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+      padding: 0.5rem 0;
+      transition: transform 0.3s ease;
+    }
+
+    .back-to-top:hover {
+      transform: translateY(-2px);
+    }
+
+    @media (max-width: 960px) {
+      .footer__grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 560px) {
+      .footer__grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ==========================================================================
+       MODALS (GALLERY LIGHTBOX & COMPLETE TASTING MENU MODAL)
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 1200;
+      background-color: rgba(11, 11, 10, 0.94);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(1rem, 3vw, 2.5rem);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.35s ease, visibility 0.35s ease;
+    }
+
+    .modal-backdrop.is-open {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .lightbox__inner {
+      position: relative;
+      max-width: 1080px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .lightbox__img {
+      max-height: 74vh;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      border: 1px solid var(--border-gold-subtle);
+    }
+
+    .lightbox__bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 1.25rem;
+      color: var(--color-ivory);
+    }
+
+    .lightbox__caption {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+    }
+
+    .lightbox__counter {
+      font-size: 0.72rem;
+      letter-spacing: 0.24em;
+      color: var(--color-gold);
+    }
+
+    .modal-close {
+      position: fixed;
+      top: 1.5rem;
+      right: 1.75rem;
+      width: 46px;
+      height: 46px;
+      border: 1px solid var(--border-gold-subtle);
+      color: var(--color-ivory);
+      font-size: 1.35rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: rgba(17, 17, 15, 0.85);
+      transition: border-color 0.3s ease, color 0.3s ease;
+    }
+
+    .modal-close:hover {
+      border-color: var(--color-gold);
+      color: var(--color-gold);
+    }
+
+    .lightbox__nav {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    /* Complete Tasting Menu Modal */
+    .tasting-sheet {
+      background-color: var(--color-ivory);
+      color: var(--color-onyx);
+      max-width: 780px;
+      width: 100%;
+      max-height: 86vh;
+      overflow-y: auto;
+      padding: clamp(2rem, 5vw, 4rem);
+      border: 1px solid var(--color-gold);
+      text-align: center;
+    }
+
+    .tasting-sheet__courses {
+      margin-block: 2.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .tasting-course__title {
+      font-family: var(--font-serif);
+      font-size: 1.38rem;
+      color: var(--color-onyx);
+    }
+
+    .tasting-course__note {
+      font-size: 0.82rem;
+      color: var(--color-ivory-muted);
+    }
+
+    .tasting-sheet__pricing {
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-dark-subtle);
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+
+    /* ==========================================================================
+       ACCESSIBILITY: REDUCED MOTION & PRINT
+       ========================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #tastingModal,
+      #tastingModal * {
+        visibility: visible;
+      }
+      #tastingModal {
+        position: static;
+        background: #fff;
+        padding: 0;
+      }
+      .tasting-sheet {
+        max-height: none;
+        border: none;
+      }
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       SECTION 01 — LUXURY NAVIGATION
+       ======================================================================== -->
+  <header class="site-header" id="siteHeader">
+    <div class="container nav-inner">
+      <a href="#home" class="brand-logo" aria-label="AURELIA Mayfair Home">
+        <span class="brand-logo__main">AURELIA</span>
+        <span class="brand-logo__sub">Mayfair &bull; London</span>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="desktopNavList">
+          <li><a href="#home" class="nav-link active" data-nav-target="home">Home</a></li>
+          <li><a href="#story" class="nav-link" data-nav-target="story">Our Story</a></li>
+          <li><a href="#menu" class="nav-link" data-nav-target="menu">Menu</a></li>
+          <li><a href="#experience" class="nav-link" data-nav-target="experience">Experience</a></li>
+          <li><a href="#gallery" class="nav-link" data-nav-target="gallery">Gallery</a></li>
+          <li><a href="#contact" class="nav-link" data-nav-target="contact">Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#reservations" class="btn btn--gold nav-cta">Reserve a Table</a>
+        <button class="hamburger" id="hamburgerBtn" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileDrawer">
+          <span class="hamburger__line"></span>
+          <span class="hamburger__line"></span>
+          <span class="hamburger__line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <ul class="mobile-drawer__list" id="mobileNavList">
+      <li><a href="#home" class="mobile-drawer__link active" data-nav-target="home">Home</a></li>
+      <li><a href="#story" class="mobile-drawer__link" data-nav-target="story">Our Story</a></li>
+      <li><a href="#menu" class="mobile-drawer__link" data-nav-target="menu">Menu</a></li>
+      <li><a href="#experience" class="mobile-drawer__link" data-nav-target="experience">Experience</a></li>
+      <li><a href="#gallery" class="mobile-drawer__link" data-nav-target="gallery">Gallery</a></li>
+      <li><a href="#contact" class="mobile-drawer__link" data-nav-target="contact">Contact</a></li>
+    </ul>
+    <a href="#reservations" class="btn btn--gold mobile-drawer__cta">Reserve a Table</a>
+    <p class="mobile-drawer__meta">18 Mount Street, Mayfair, London</p>
+  </div>
+
+  <main>
+    <!-- ======================================================================
+         SECTION 02 — CINEMATIC HERO
+         ====================================================================== -->
+    <section class="hero" id="home" data-nav-section="home" aria-label="Introduction">
+      <div class="hero__media">
+        <img
+          src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=2000&q=85"
+          alt="Candlelit fine-dining table and artfully plated dish at AURELIA Mayfair"
+          class="hero__image"
+          onerror="this.style.display='none'"
+        />
+      </div>
+      <div class="hero__overlay"></div>
+
+      <div class="hero__content">
+        <span class="eyebrow hero__eyebrow">Mayfair &bull; London &bull; Est. 2018</span>
+        <h1 class="heading-display hero__title">The Art of <em>Exceptional</em> Dining</h1>
+        <hr class="gold-rule hero__rule" />
+        <p class="hero__subtitle">Where culinary artistry meets timeless elegance.</p>
+        <div class="hero__actions">
+          <a href="#menu" class="btn btn--gold">Discover Our Menu</a>
+          <a href="#reservations" class="btn btn--outline-ivory">Reserve Your Experience</a>
+        </div>
+      </div>
+
+      <a href="#story" class="hero__scroll" aria-label="Scroll to Our Story">
+        <span>Explore</span>
+        <span class="hero__scroll-line"></span>
+      </a>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 03 — OUR PHILOSOPHY
+         ====================================================================== -->
+    <section class="philosophy" id="story" data-nav-section="story">
+      <div class="container philosophy__grid">
+        <div class="philosophy__visuals reveal">
+          <div class="philosophy__img-main-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1577219491135-ce391730fb2c?auto=format&fit=crop&w=1100&q=85"
+              alt="Executive Chef delicately finishing a seasonal course with tweezers"
+              class="philosophy__img-main"
+              loading="lazy"
+              onerror="this.style.opacity='0.3'"
+            />
+          </div>
+          <div class="philosophy__img-accent-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=800&q=85"
+              alt="Intimate Mayfair dining room table setting in warm evening light"
+              class="philosophy__img-accent"
+              loading="lazy"
+              onerror="this.style.opacity='0.3'"
+            />
+          </div>
+        </div>
+
+        <div class="philosophy__content reveal reveal-delay-1">
+          <span class="eyebrow eyebrow--antique">Our Philosophy</span>
+          <h2 class="heading-section philosophy__heading">Where Passion Becomes an <em>Experience</em></h2>
+          <hr class="gold-rule philosophy__rule" />
+          <p class="philosophy__lead">
+            Tucked along the quiet Georgian facades of Mount Street, AURELIA is a sanctuary devoted to seasonal British provenance and classical European technique.
+          </p>
+          <p class="philosophy__body">
+            Every evening begins long before the first candle is lit—in conversations with small-boat Scottish fishermen, biodynamic Cumbrian growers, and heritage estate foragers. We believe true luxury lies in restraint: allowing pristine ingredients, measured heat, and unhurried hospitality to speak with quiet authority.
+          </p>
+          <div class="philosophy__signature">
+            <div>
+              <p class="philosophy__chef-name">Julian Vance-Moreau</p>
+              <p class="philosophy__chef-role">Chef Patron &amp; Culinary Director</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 04 — SIGNATURE COLLECTION
+         ====================================================================== -->
+    <section class="signatures" id="signatures" data-nav-section="menu">
+      <div class="container">
+        <div class="section-header-split reveal">
+          <div>
+            <span class="eyebrow">Signature Collection</span>
+            <h2 class="heading-section">A Selection of Our <em>Finest</em> Creations</h2>
+          </div>
+          <p class="section-header-split__intro">
+            Four emblematic compositions from our autumn-winter tasting repertoire, celebrating precision, texture, and cellar-aged pairings.
+          </p>
+        </div>
+
+        <div class="signatures__grid">
+          <!-- Dish 1 -->
+          <article class="dish-card dish-card--featured reveal">
+            <div class="dish-card__media">
+              <img
+                src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1300&q=85"
+                alt="Dry-Aged Highland Venison Loin with blackberry reduction and charred celeriac"
+                class="dish-card__image"
+                loading="lazy"
+                onerror="this.style.opacity='0.3'"
+              />
+              <span class="dish-card__badge">Chef's Recommendation</span>
+            </div>
+            <div class="dish-card__meta">
+              <span class="dish-card__category">Main Course &bull; Highland Estate</span>
+              <span class="dish-card__price">&pound;64</span>
+            </div>
+            <h3 class="dish-card__title">Dry-Aged Highland Venison Loin</h3>
+            <p class="dish-card__desc">
+              Juniper-smoked saddle rested for twenty-eight days, served with salt-baked celeriac mille-feuille, hedgerow blackberry jus, and crisp cavolo nero.
+            </p>
+          </article>
+
+          <!-- Dish 2 -->
+          <article class="dish-card dish-card--offset reveal reveal-delay-1">
+            <div class="dish-card__media">
+              <img
+                src="https://images.unsplash.com/photo-1626645738196-c2a7c87a8f58?auto=format&fit=crop&w=950&q=85"
+                alt="Hand-Dived Orkney Scallop plated with golden Oscietra caviar and champagne beurre blanc"
+                class="dish-card__image"
+                loading="lazy"
+                onerror="this.style.opacity='0.3'"
+              />
+              <span class="dish-card__badge">Chef's Recommendation</span>
+            </div>
+            <div class="dish-card__meta">
+              <span class="dish-card__category">First Course &bull; Scottish Isles</span>
+              <span class="dish-card__price">&pound;38</span>
+            </div>
+            <h3 class="dish-card__title">Hand-Dived Orkney Scallop</h3>
+            <p class="dish-card__desc">
+              Caramelized over white binchotan embers, paired with sea buckthorn emulsion, smoked pike roe, and vintage Champagne beurre blanc.
+            </p>
+          </article>
+
+          <!-- Dish 3 -->
+          <article class="dish-card dish-card--third reveal">
+            <div class="dish-card__media">
+              <img
+                src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=950&q=85"
+                alt="Line-Caught Cornish Turbot with wild sea herbs and saffron mussel velouté"
+                class="dish-card__image"
+                loading="lazy"
+                onerror="this.style.opacity='0.3'"
+              />
+            </div>
+            <div class="dish-card__meta">
+              <span class="dish-card__category">Seafood &bull; Cornish Coast</span>
+              <span class="dish-card__price">&pound;58</span>
+            </div>
+            <h3 class="dish-card__title">Line-Caught Cornish Turbot</h3>
+            <p class="dish-card__desc">
+              Butter-poached fillet accompanied by white asparagus, coastal samphire, and an aromatic St. Austell mussel and saffron velouté.
+            </p>
+          </article>
+
+          <!-- Dish 4 -->
+          <article class="dish-card dish-card--fourth reveal reveal-delay-1">
+            <div class="dish-card__media">
+              <img
+                src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=1200&q=85"
+                alt="Valrhona Guanaja 70% dark chocolate sculpture with gold leaf and roasted hazelnut"
+                class="dish-card__image"
+                loading="lazy"
+                onerror="this.style.opacity='0.3'"
+              />
+              <span class="dish-card__badge">Signature Finale</span>
+            </div>
+            <div class="dish-card__meta">
+              <span class="dish-card__category">Patisserie &bull; Valrhona Grand Cru</span>
+              <span class="dish-card__price">&pound;24</span>
+            </div>
+            <h3 class="dish-card__title">Valrhona Guanaja &amp; Piedmont Hazelnut</h3>
+            <p class="dish-card__desc">
+              Warm 70% dark chocolate crémeux, praline feuilletine, aged Cognac caramel, and delicate 24-karat edible gold leaf.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 05 — THE MENU (INTERACTIVE FILTERING)
+         ====================================================================== -->
+    <section class="menu-section" id="menu" data-nav-section="menu">
+      <div class="container">
+        <div class="menu-header reveal">
+          <span class="eyebrow">Seasonal Carte</span>
+          <h2 class="heading-section">Curated <em>Gastronomy</em></h2>
+          <hr class="gold-rule gold-rule--center menu-header__rule" />
+          <p class="menu-header__note">
+            Our kitchen honors daily market arrivals. Dishes may evolve subtly in pursuit of peak ripeness and provenance.
+          </p>
+        </div>
+
+        <!-- Category Filter Navigation -->
+        <div class="menu-tabs" role="tablist" aria-label="Menu Categories">
+          <button class="menu-tab is-active" role="tab" aria-selected="true" data-filter="all">All</button>
+          <button class="menu-tab" role="tab" aria-selected="false" data-filter="appetizers">Appetizers</button>
+          <button class="menu-tab" role="tab" aria-selected="false" data-filter="mains">Main Course</button>
+          <button class="menu-tab" role="tab" aria-selected="false" data-filter="desserts">Desserts</button>
+          <button class="menu-tab" role="tab" aria-selected="false" data-filter="beverages">Beverages</button>
+        </div>
+
+        <!-- Printed Fine-Dining Menu Items -->
+        <div class="menu-grid" id="menuGrid">
+          <!-- Appetizers -->
+          <article class="menu-item" data-category="appetizers">
+            <div class="menu-item__top">
+              <h3 class="menu-item__name">Hand-Dived Orkney Scallop</h3>
+              <span class="menu-item__leader" aria-hidden="true"></span>
+              <span class="menu-item__price">&pound;38</span>
+            </div>
+            <p class="menu-item__desc">Binchotan-seared scallop, sea buckthorn, smoked pike roe, Champagne beurre blanc.</p>
+            <div class="menu-item__tags">
+              <span class="menu-item__course">Appetizer</span>
+              <span class="diet-badge">GF</span>
+            </div>
+          </article>
+
+          <article class="menu-item" data-category="appetizers">
+            <div class="menu-item__top">
+              <h3 class="menu-item__name">Salt-Baked Heritage Beetroot Tartare</h3>
+              <span class="menu-item__leader" aria-hidden="true"></span>
+              <span class="menu-item__price">&pound;26</span>
+            </div>
+            <p class="menu-item__desc">Smoked Ragstone goat's curd, candied walnut, aged Modena balsamic pearls, sorrel.</p>
+            <div class="menu-item__tags">
+              <span class="menu-item__course">Appetizer</span>
+              <span class="diet-badge">V</span>
+              <span class="diet-badge">GF</span>
+            </div>
+          </article>
+
+          <article class="menu-item" data-category="appetizers">
+            <div class="menu-item__top">
+              <h3 class="menu-item__name">Périgord Black Truffle Velouté</h3>
+              <span class="menu-item__leader" aria-hidden="true"></span>
+              <span class="menu-item__price">&pound;34</span>
+            </div>
+            <p class="menu-item__desc">Roasted Jerusalem artichoke, warm brioche soldiers, shaved winter Melanosporum truffle.</p>
+            <div class="menu-item__tags">
+              <span class="menu-item__course">Appetizer</span>
+              <span class="diet-badge">V</span>
+            </div>
+          </article>
+
+          <article class="menu-item" data-category="appetizers">
+            <div class="menu-item__top">
+              <h3 class="menu-item__name">Dorset Crab &amp; Oscietra Caviar</h3>
+              <span class="menu-item__leader" aria-hidden="true"></span>
+              <span class="menu-item__price">&pound;42</span>
+            </div>
+            <p class="menu-item__desc">Hand-picked white crab meat, Granny Smith apple gel, brown crab emulsion, crisp buckwheat.</p>
+            <div class="menu-item__tags">
+              <span class="menu-item__course">Appetizer</span>
+              <span class="diet-badge">DF</span>
+            </div>
+          </article>
+
+          <!-- Main Course -->
+          <article class="menu-item" data-category="mains">
+            <div class="menu-item__top">
+              <h3 class="menu-item__name">Dry-Aged Highland Venison Loin</h3>
+              <span class="menu-item__leader" aria-hidden="true"></span>
+              <span class="menu-item__price">&pound;64</span>
+            </div>
+            <p class="menu-item__desc">28-day aged saddle, celeriac mille-feuille, hedgerow blackberry reduction, cavolo nero.</p>
+            <div class="menu-item__tags">
+              <span class="menu-item__course">Main Course</span>
+              <span class="diet-badge">GF</span>
+            </div>
+          </article>
+
+          <article class="menu-item" data-category="mains">
+            <div class="menu-item__top">
+              <h3 class="menu-item__name">Line-Caught Cornish Turbot</h3>
+              <span class="menu-item__leader" aria-hidden="true"></span>
+              <span class="menu-item__price">&pound;58</span>
+            </div>
+            <p class="menu-item__desc">Butter-poached fillet, white asparagus, coastal samphire, St. Austell mussel &amp; saffron velouté.</p>
+            <div class="menu-item__tags">
+              <span class="menu-item__course">Main Course</span>
+              <span class="diet-badge">GF</span>
+            </div>
+          </article>
+
+          <article class="menu-item" data-category="mains">
+            <div class="menu-item__top">
+              <h3 class="menu-item__name">Herefordshire Beef Wellington (For Two)</h3>
+              <span class="menu-item__leader" aria-hidden="true"></span>
+              <span class="menu-item__price">&pound;135</span>
+            </div>
+            <p class="menu-item__desc">Grass-fed fillet wrapped in wild cep duxelles &amp; puff pastry, bone marrow jus, pomme purée.</p>
+            <div class="menu-item__tags">
+              <span class="menu-item__course">Main Course</span>
+            </div>
+          </article>
+
+          <article class="menu-item" data-category="mains">
+            <div class="menu-item__top">
+              <h3 class="menu-item__name">Wild Ceps &amp; Aged Parmesan Agnolotti</h3>
+              <span class="menu-item__leader" aria-hidden="true"></span>
+              <span class="menu-item__price">&pound;44</span>
+            </div>
+            <p class="menu-item__desc">Hand-folded pasta parcels, 36-month Parmigiano Reggiano foam, toasted pine nuts, sage.</p>
+            <div class="menu-item__tags">
+              <span class="menu-item__course">Main Course</span>
+              <span class="diet-badge">V</span>
+            </div>
+          </article>
+
+          <!-- Desserts -->
+          <article class="menu-item" data-category="desserts">
+            <div class="menu-item__top">
+              <h3 class="menu-item__name">Valrhona Guanaja &amp; Piedmont Hazelnut</h3>
+              <span class="menu-item__leader" aria-hidden="true"></span>
+              <span class="menu-item__price">&pound;24</span>
+            </div>
+            <p class="menu-item__desc">70% dark chocolate crémeux, praline feuilletine, aged Cognac caramel, 24k gold leaf.</p>
+            <div class="menu-item__tags">
+              <span class="menu-item__course">Dessert</span>
+              <span class="diet-badge">V</span>
+            </div>
+          </article>
+
+          <article class="menu-item" data-category="desserts">
+            <div class="menu-item__top">
+              <h3 class="menu-item__name">Caramelized Amalfi Lemon Tart</h3>
+              <span class="menu-item__leader" aria-hidden="true"></span>
+              <span class="menu-item__price">&pound;21</span>
+            </div>
+            <p class="menu-item__desc">Crisp sable Breton, torched Italian meringue, wild thyme sorbet, candied citrus zest.</p>
+            <div class="menu-item__tags">
+              <span class="menu-item__course">Dessert</span>
+              <span class="diet-badge">V</span>
+            </div>
+          </article>
+
+          <!-- Beverages -->
+          <article class="menu-item" data-category="beverages">
+            <div class="menu-item__top">
+              <h3 class="menu-item__name">Dom Pérignon Vintage 2013 (Glass)</h3>
+              <span class="menu-item__leader" aria-hidden="true"></span>
+              <span class="menu-item__price">&pound;48</span>
+            </div>
+            <p class="menu-item__desc">Épernay, France &mdash; notes of white peach, toasted brioche, and crystalline minerality.</p>
+            <div class="menu-item__tags">
+              <span class="menu-item__course">Sommelier Selection</span>
+              <span class="diet-badge">VG</span>
+              <span class="diet-badge">GF</span>
+            </div>
+          </article>
+
+          <article class="menu-item" data-category="beverages">
+            <div class="menu-item__top">
+              <h3 class="menu-item__name">The Mount Street No. 18 (Zero-Proof)</h3>
+              <span class="menu-item__leader" aria-hidden="true"></span>
+              <span class="menu-item__price">&pound;19</span>
+            </div>
+            <p class="menu-item__desc">Distilled bergamot, roasted white tea reduction, verjus, and wild English elderflower.</p>
+            <div class="menu-item__tags">
+              <span class="menu-item__course">Botanical Elixir</span>
+              <span class="diet-badge">VG</span>
+              <span class="diet-badge">GF</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="menu-footer reveal">
+          <p class="menu-legend">GF &mdash; Gluten-Free &nbsp;&bull;&nbsp; V &mdash; Vegetarian &nbsp;&bull;&nbsp; VG &mdash; Vegan &nbsp;&bull;&nbsp; DF &mdash; Dairy-Free</p>
+          <button type="button" class="btn btn--outline-gold" id="openTastingBtn">View Complete Tasting Menu</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 06 — THE EXPERIENCE
+         ====================================================================== -->
+    <section class="experience" id="experience" data-nav-section="experience">
+      <div class="experience__bg">
+        <img
+          src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=2000&q=85"
+          alt="Warm architectural interior of AURELIA dining room with brass lighting and velvet banquettes"
+          loading="lazy"
+          onerror="this.style.display='none'"
+        />
+      </div>
+      <div class="experience__overlay"></div>
+
+      <div class="container experience__inner">
+        <div class="experience__top reveal">
+          <span class="eyebrow">The Atmosphere</span>
+          <h2 class="heading-section experience__headline">More Than a Meal. A <em>Memorable</em> Experience.</h2>
+          <p class="experience__statement">
+            From the quiet hush of hand-troweled plaster walls to the choreography of tableside service, every detail at AURELIA is orchestrated to slow time.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <div class="pillar reveal">
+            <span class="pillar__num">01</span>
+            <h3 class="pillar__title">Exceptional Hospitality</h3>
+            <p class="pillar__text">
+              Intuitive, unobtrusive service led by our Maître D’ and Master Sommelier, tailored effortlessly to the rhythm of your evening.
+            </p>
+          </div>
+
+          <div class="pillar reveal reveal-delay-1">
+            <span class="pillar__num">02</span>
+            <h3 class="pillar__title">Thoughtfully Designed Interiors</h3>
+            <p class="pillar__text">
+              Brushed antique brass, smoked oak, and warm candlelight compose an intimate 42-seat salon of timeless Mayfair poise.
+            </p>
+          </div>
+
+          <div class="pillar reveal reveal-delay-2">
+            <span class="pillar__num">03</span>
+            <h3 class="pillar__title">Carefully Selected Ingredients</h3>
+            <p class="pillar__text">
+              Direct partnerships with ethical British estates, day-boat harvesters, and artisan growers guarantee uncompromising purity.
+            </p>
+          </div>
+
+          <div class="pillar reveal reveal-delay-3">
+            <span class="pillar__num">04</span>
+            <h3 class="pillar__title">Personalized Dining Experiences</h3>
+            <p class="pillar__text">
+              Bespoke tasting menus, rare cellar vintages, and private salon curation for milestone celebrations and discreet gatherings.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 07 — CULINARY GALLERY (MASONRY + LIGHTBOX)
+         ====================================================================== -->
+    <section class="gallery-section" id="gallery" data-nav-section="gallery">
+      <div class="container">
+        <div class="section-header-split reveal">
+          <div>
+            <span class="eyebrow eyebrow--antique">Visual Journal</span>
+            <h2 class="heading-section">Moments Inside <em>AURELIA</em></h2>
+          </div>
+          <p class="section-header-split__intro">
+            Glimpses of our kitchen craft, cellar rarities, and evening ambience. Select any frame to inspect in full detail.
+          </p>
+        </div>
+
+        <div class="gallery-masonry" id="galleryGrid">
+          <figure class="gallery-item reveal" tabindex="0" role="button" aria-label="Open image: Evening Candlelight in the Main Salon" data-index="0">
+            <img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=1200&q=85" alt="Evening candlelight across linen-draped tables in the main dining salon" class="gallery-item__img" loading="lazy" />
+            <figcaption class="gallery-item__caption">
+              <span class="gallery-item__tag">The Salon</span>
+              <span class="gallery-item__title">Evening Candlelight in the Main Salon</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item reveal" tabindex="0" role="button" aria-label="Open image: Precision Plating at the Pass" data-index="1">
+            <img src="https://images.unsplash.com/photo-1600891964092-4316c288032e?auto=format&fit=crop&w=900&q=85" alt="Chef applying finishing herbs to a roasted meat course at the kitchen pass" class="gallery-item__img" loading="lazy" />
+            <figcaption class="gallery-item__caption">
+              <span class="gallery-item__tag">Culinary Craft</span>
+              <span class="gallery-item__title">Precision Plating at the Pass</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item reveal" tabindex="0" role="button" aria-label="Open image: Vintage Pour by Our Head Sommelier" data-index="2">
+            <img src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?auto=format&fit=crop&w=1000&q=85" alt="Sommelier pouring vintage red wine into crystal glassware" class="gallery-item__img" loading="lazy" />
+            <figcaption class="gallery-item__caption">
+              <span class="gallery-item__tag">The Cellar</span>
+              <span class="gallery-item__title">Vintage Pour by Our Head Sommelier</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item reveal" tabindex="0" role="button" aria-label="Open image: Autumn Tasting Composition" data-index="3">
+            <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=900&q=85" alt="Artfully composed seasonal dish on stoneware plate" class="gallery-item__img" loading="lazy" />
+            <figcaption class="gallery-item__caption">
+              <span class="gallery-item__tag">Gastronomy</span>
+              <span class="gallery-item__title">Autumn Tasting Composition</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item reveal" tabindex="0" role="button" aria-label="Open image: Late-Harvest Berry & Crème Fraîche" data-index="4">
+            <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=1100&q=85" alt="Fine-dining dessert plated with berry coulis and delicate tuile" class="gallery-item__img" loading="lazy" />
+            <figcaption class="gallery-item__caption">
+              <span class="gallery-item__tag">Patisserie</span>
+              <span class="gallery-item__title">Late-Harvest Berry &amp; Crème Fraîche</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item reveal" tabindex="0" role="button" aria-label="Open image: Botanical Aperitifs Before Dinner" data-index="5">
+            <img src="https://images.unsplash.com/photo-1470337458703-46ad1756a187?auto=format&fit=crop&w=900&q=85" alt="Bespoke cocktail served in crystal coupe at the AURELIA bar" class="gallery-item__img" loading="lazy" />
+            <figcaption class="gallery-item__caption">
+              <span class="gallery-item__tag">The Aperitif Bar</span>
+              <span class="gallery-item__title">Botanical Aperitifs Before Dinner</span>
+            </figcaption>
+          </figure>
+
+          <figure class="gallery-item reveal" tabindex="0" role="button" aria-label="Open image: The Mount Street Salon Table" data-index="6">
+            <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1600&q=85" alt="Panoramic view of the intimate evening table setting at AURELIA" class="gallery-item__img" loading="lazy" />
+            <figcaption class="gallery-item__caption">
+              <span class="gallery-item__tag">Private Dining</span>
+              <span class="gallery-item__title">The Mount Street Salon Table</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 08 — GUEST TESTIMONIALS
+         ====================================================================== -->
+    <section class="testimonials" data-nav-section="gallery" aria-label="Guest Testimonials">
+      <div class="container testimonials__wrap reveal">
+        <span class="eyebrow">Acclaim &amp; Reflections</span>
+        <h2 class="heading-section">Words From Our <em>Guests</em></h2>
+
+        <div class="testimonial-stage" aria-live="polite">
+          <!-- Slide 1 -->
+          <div class="testimonial-slide is-active" data-slide="0">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars">
+              <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+            </div>
+            <blockquote class="testimonial-quote">
+              &ldquo;An extraordinary study in poise and flavor. The Orkney scallop and Highland venison stand among the finest plates we have experienced anywhere in Europe.&rdquo;
+            </blockquote>
+            <p class="testimonial-author">Lady Eleanor Kensington</p>
+            <p class="testimonial-origin">Belgravia, London</p>
+          </div>
+
+          <!-- Slide 2 -->
+          <div class="testimonial-slide" data-slide="1">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars">
+              <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+            </div>
+            <blockquote class="testimonial-quote">
+              &ldquo;AURELIA achieves what few dining rooms dare: complete serenity. Every gesture from the sommelier felt personal, unhurried, and deeply knowledgeable.&rdquo;
+            </blockquote>
+            <p class="testimonial-author">Henri de Saint-Clair</p>
+            <p class="testimonial-origin">Paris &amp; Geneva</p>
+          </div>
+
+          <!-- Slide 3 -->
+          <div class="testimonial-slide" data-slide="2">
+            <div class="testimonial-stars" aria-label="5 out of 5 stars">
+              <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+            </div>
+            <blockquote class="testimonial-quote">
+              &ldquo;We celebrated our tenth anniversary in the Private Salon. From the bespoke printed menus to the 2013 Dom Pérignon pairing, the evening was pure magic.&rdquo;
+            </blockquote>
+            <p class="testimonial-author">Dr. Marcus &amp; Claire Sterling</p>
+            <p class="testimonial-origin">Kensington, London</p>
+          </div>
+        </div>
+
+        <div class="testimonial-controls">
+          <button type="button" class="testimonial-btn" id="prevTestimonial" aria-label="Previous testimonial">&larr;</button>
+          <div class="testimonial-dots" role="tablist" aria-label="Select testimonial">
+            <button type="button" class="testimonial-dot is-active" data-dot="0" aria-label="Testimonial 1"></button>
+            <button type="button" class="testimonial-dot" data-dot="1" aria-label="Testimonial 2"></button>
+            <button type="button" class="testimonial-dot" data-dot="2" aria-label="Testimonial 3"></button>
+          </div>
+          <button type="button" class="testimonial-btn" id="nextTestimonial" aria-label="Next testimonial">&rarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 09 — PRIVATE DINING & RESERVATIONS
+         ====================================================================== -->
+    <section class="reservations" id="reservations" data-nav-section="contact">
+      <div class="container reservations__grid">
+        <div class="reveal">
+          <span class="eyebrow eyebrow--antique">Reservations</span>
+          <h2 class="heading-section">Your Table <em>Awaits</em></h2>
+          <p class="reservations__intro">
+            Allow us to create an unforgettable dining experience for you.
+          </p>
+          <div class="reservations__details">
+            <div>
+              <strong>Dinner &amp; Tasting Service</strong>
+              Tuesday &ndash; Saturday: 18:00 &ndash; 23:00<br />
+              Friday &amp; Saturday Luncheon: 12:00 &ndash; 14:30
+            </div>
+            <div>
+              <strong>Private Salon Inquiries</strong>
+              For parties of 7 to 14 guests, our dedicated events concierge arranges bespoke menus and floral curation.
+            </div>
+            <div>
+              <strong>Dress Code</strong>
+              Smart elegant attire is requested; gentlemen are kindly invited to wear tailored jackets.
+            </div>
+          </div>
+        </div>
+
+        <div class="reveal reveal-delay-1">
+          <form class="res-form" id="reservationForm" novalidate>
+            <div class="res-form__row">
+              <div class="form-group">
+                <label class="form-label" for="guestName">Guest Name *</label>
+                <input class="form-control" type="text" id="guestName" name="guestName" placeholder="e.g., Victoria Sterling" required />
+                <span class="form-error" id="err-guestName" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="guestPhone">Phone Number *</label>
+                <input class="form-control" type="tel" id="guestPhone" name="guestPhone" placeholder="+44 7700 900412" required />
+                <span class="form-error" id="err-guestPhone" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="res-form__row">
+              <div class="form-group">
+                <label class="form-label" for="guestEmail">Email Address *</label>
+                <input class="form-control" type="email" id="guestEmail" name="guestEmail" placeholder="victoria@domain.co.uk" required />
+                <span class="form-error" id="err-guestEmail" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="guestCount">Number of Guests *</label>
+                <select class="form-control" id="guestCount" name="guestCount" required>
+                  <option value="">Select party size</option>
+                  <option value="1 Guest">1 Guest</option>
+                  <option value="2 Guests">2 Guests</option>
+                  <option value="3 Guests">3 Guests</option>
+                  <option value="4 Guests">4 Guests</option>
+                  <option value="5 Guests">5 Guests</option>
+                  <option value="6 Guests">6 Guests</option>
+                  <option value="Private Salon (7-14 Guests)">Private Salon (7&ndash;14 Guests)</option>
+                </select>
+                <span class="form-error" id="err-guestCount" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="res-form__row">
+              <div class="form-group">
+                <label class="form-label" for="resDate">Reservation Date *</label>
+                <input class="form-control" type="date" id="resDate" name="resDate" required />
+                <span class="form-error" id="err-resDate" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="resTime">Preferred Time *</label>
+                <select class="form-control" id="resTime" name="resTime" required>
+                  <option value="">Select seating time</option>
+                  <option value="12:30 (Luncheon)">12:30 (Luncheon)</option>
+                  <option value="13:30 (Luncheon)">13:30 (Luncheon)</option>
+                  <option value="18:30 (First Seating)">18:30 (First Seating)</option>
+                  <option value="19:30 (Prime Evening)">19:30 (Prime Evening)</option>
+                  <option value="20:30 (Evening Seating)">20:30 (Evening Seating)</option>
+                  <option value="21:15 (Late Tasting)">21:15 (Late Tasting)</option>
+                </select>
+                <span class="form-error" id="err-resTime" aria-live="polite"></span>
+              </div>
+            </div>
+
+            <div class="form-group form-group--full">
+              <label class="form-label" for="specialRequests">Special Requests &amp; Dietary Notes</label>
+              <textarea class="form-control" id="specialRequests" name="specialRequests" rows="3" placeholder="Allergies, wine pairing preferences, anniversary celebration, or seating notes..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn--gold" style="width: 100%;">Confirm Reservation Request</button>
+
+            <p class="res-form__disclaimer">
+              <strong>Please Note:</strong> This reservation form is a frontend-only demonstration interface. Submitting this form validates your details locally and displays an instant preview; actual table bookings require live backend or third-party reservation service integration (such as SevenRooms or OpenTable).
+            </p>
+          </form>
+
+          <!-- Interactive Confirmation Card -->
+          <div class="res-confirmation" id="resConfirmation" role="status" aria-live="polite">
+            <span class="eyebrow">Request Recorded</span>
+            <h3 class="res-confirmation__title">We Look Forward to Welcoming You</h3>
+            <p style="font-size: 0.9rem; color: var(--color-beige);">
+              Your reservation inquiry has been formatted for our Mayfair Maître D’.
+            </p>
+            <div class="res-confirmation__summary" id="resSummary"></div>
+            <p class="res-confirmation__note">
+              Reminder: This demonstration runs solely in your browser without a live backend server. No real booking has been transmitted.
+            </p>
+            <button type="button" class="btn btn--outline-gold" id="resetReservationBtn">Modify or Make Another Request</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         SECTION 10 — VISIT US
+         ====================================================================== -->
+    <section class="visit-section" id="contact" data-nav-section="contact">
+      <div class="container visit__grid">
+        <div class="reveal">
+          <span class="eyebrow">Mayfair Sanctuary</span>
+          <h2 class="heading-section">Visit <em>AURELIA</em></h2>
+
+          <ul class="visit__list">
+            <li>
+              <span class="visit__item-label">Address</span>
+              <p class="visit__item-value">18 Mount Street, Mayfair, London W1K 2TH, United Kingdom</p>
+            </li>
+            <li>
+              <span class="visit__item-label">Reservations &amp; Concierge</span>
+              <p class="visit__item-value">
+                <a href="tel:+442079460821">+44 (0) 20 7946 0821</a><br />
+                <a href="mailto:concierge@aureliamayfair.co.uk">concierge@aureliamayfair.co.uk</a>
+              </p>
+            </li>
+            <li>
+              <span class="visit__item-label">Opening Hours</span>
+              <p class="visit__item-value">
+                Tuesday &ndash; Thursday: 18:00 &ndash; 23:00<br />
+                Friday &amp; Saturday: 12:00 &ndash; 14:30 &amp; 18:00 &ndash; 23:30<br />
+                Sunday &amp; Monday: Closed
+              </p>
+            </li>
+          </ul>
+
+          <div class="visit__social-links">
+            <a href="https://wa.me/442079460821" target="_blank" rel="noopener noreferrer" class="btn btn--outline-gold">WhatsApp Concierge</a>
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="btn btn--outline-ivory">Instagram @aureliamayfair</a>
+          </div>
+        </div>
+
+        <div class="reveal reveal-delay-1">
+          <div class="map-frame">
+            <iframe
+              title="AURELIA Location Map — 18 Mount Street, Mayfair, London"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=-0.1565%2C51.5072%2C-0.1485%2C51.5112&amp;layer=mapnik&amp;marker=51.5092%2C-0.1525"
+              loading="lazy"
+            ></iframe>
+            <div class="map-card-overlay">
+              <div>
+                <p class="map-card-overlay__title">18 Mount Street, Mayfair</p>
+                <p class="map-card-overlay__sub">Nearest Underground: Bond Street &amp; Green Park</p>
+              </div>
+              <a href="https://maps.google.com/?q=18+Mount+Street+Mayfair+London" target="_blank" rel="noopener noreferrer" class="btn btn--gold" style="padding: 0.65rem 1.2rem; min-height: 40px;">Directions</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       SECTION 11 — LUXURY FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <a href="#home" class="brand-logo" aria-label="AURELIA Mayfair">
+            <span class="brand-logo__main">AURELIA</span>
+            <span class="brand-logo__sub">Mayfair &bull; London</span>
+          </a>
+          <p class="footer__philosophy">
+            An intimate tribute to seasonal British ingredients, classical culinary discipline, and the quiet elegance of Mayfair hospitality.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer__heading">Navigation</h3>
+          <ul class="footer__links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#story">Our Story</a></li>
+            <li><a href="#signatures">Signature Dishes</a></li>
+            <li><a href="#menu">Seasonal Menu</a></li>
+            <li><a href="#gallery">Culinary Gallery</a></li>
+            <li><a href="#reservations">Reservations</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer__heading">Contact</h3>
+          <ul class="footer__links">
+            <li>18 Mount Street, Mayfair</li>
+            <li>London W1K 2TH</li>
+            <li><a href="tel:+442079460821">+44 (0) 20 7946 0821</a></li>
+            <li><a href="mailto:concierge@aureliamayfair.co.uk">concierge@aureliamayfair.co.uk</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer__heading">Hours &amp; Social</h3>
+          <ul class="footer__links">
+            <li>Tue &ndash; Thu: 18:00 &ndash; 23:00</li>
+            <li>Fri &ndash; Sat: 12:00 &ndash; 23:30</li>
+            <li>Sun &ndash; Mon: Closed</li>
+            <li style="padding-top: 0.4rem;">
+              <a href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a> &nbsp;&bull;&nbsp;
+              <a href="https://wa.me/442079460821" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>&copy; <span id="currentYear">2026</span> AURELIA Mayfair Ltd. All rights reserved.</p>
+        <button type="button" class="back-to-top" id="backToTopBtn" aria-label="Scroll back to top">
+          <span>Back to Top</span>
+          <span>&uarr;</span>
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODAL 01 — KEYBOARD-ACCESSIBLE GALLERY LIGHTBOX
+       ======================================================================== -->
+  <div class="modal-backdrop" id="lightboxModal" role="dialog" aria-modal="true" aria-label="Gallery Image Viewer" aria-hidden="true">
+    <button type="button" class="modal-close" id="closeLightboxBtn" aria-label="Close lightbox">&times;</button>
+    <div class="lightbox__inner">
+      <img src="" alt="" class="lightbox__img" id="lightboxImg" />
+      <div class="lightbox__bar">
+        <div>
+          <p class="lightbox__caption" id="lightboxCaption"></p>
+          <span class="lightbox__counter" id="lightboxCounter">01 / 07</span>
+        </div>
+        <div class="lightbox__nav">
+          <button type="button" class="testimonial-btn" id="lightboxPrev" aria-label="Previous image">&larr;</button>
+          <button type="button" class="testimonial-btn" id="lightboxNext" aria-label="Next image">&rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 02 — COMPLETE TASTING MENU PRINT / PREVIEW SHEET
+       ======================================================================== -->
+  <div class="modal-backdrop" id="tastingModal" role="dialog" aria-modal="true" aria-label="Seven-Course Autumn Tasting Menu" aria-hidden="true">
+    <button type="button" class="modal-close no-print" id="closeTastingBtn" aria-label="Close tasting menu">&times;</button>
+    <div class="tasting-sheet">
+      <span class="eyebrow eyebrow--antique">AURELIA &bull; Mayfair</span>
+      <h2 class="heading-section" style="font-size: 2.35rem;">The Seven-Course Tasting</h2>
+      <hr class="gold-rule gold-rule--center" style="margin-block: 1.25rem;" />
+
+      <div class="tasting-sheet__courses">
+        <div>
+          <p class="tasting-course__title">I. Dorset Crab &amp; Golden Oscietra</p>
+          <p class="tasting-course__note">Granny Smith apple, brown crab emulsion, crisp buckwheat</p>
+        </div>
+        <div>
+          <p class="tasting-course__title">II. Hand-Dived Orkney Scallop</p>
+          <p class="tasting-course__note">White binchotan, sea buckthorn, vintage Champagne beurre blanc</p>
+        </div>
+        <div>
+          <p class="tasting-course__title">III. Périgord Black Truffle Velouté</p>
+          <p class="tasting-course__note">Roasted Jerusalem artichoke, warm brioche, shaved Melanosporum</p>
+        </div>
+        <div>
+          <p class="tasting-course__title">IV. Line-Caught Cornish Turbot</p>
+          <p class="tasting-course__note">White asparagus, coastal samphire, St. Austell mussel &amp; saffron</p>
+        </div>
+        <div>
+          <p class="tasting-course__title">V. Dry-Aged Highland Venison Loin</p>
+          <p class="tasting-course__note">Celeriac mille-feuille, hedgerow blackberry, cavolo nero</p>
+        </div>
+        <div>
+          <p class="tasting-course__title">VI. Aged Comté &amp; Meadow Honey</p>
+          <p class="tasting-course__note">24-month Comté Réserve, pickled walnut, seeded lavosh</p>
+        </div>
+        <div>
+          <p class="tasting-course__title">VII. Valrhona Guanaja &amp; Piedmont Hazelnut</p>
+          <p class="tasting-course__note">70% dark chocolate crémeux, aged Cognac caramel, 24k gold leaf</p>
+        </div>
+      </div>
+
+      <div class="tasting-sheet__pricing">
+        Tasting Menu &mdash; &pound;165 per guest &nbsp;|&nbsp; Prestige Wine Pairing &mdash; &pound;125 per guest
+      </div>
+
+      <div class="no-print" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem;">
+        <button type="button" class="btn btn--gold" onclick="window.print()">Print / Save as PDF</button>
+        <a href="#reservations" class="btn btn--outline-gold" id="tastingReserveLink">Reserve Tasting Experience</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       VANILLA JAVASCRIPT — MODULAR LUXURY INTERACTIONS & SCROLL-SPY
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         1. STICKY NAVBAR, ACCURATE SCROLL-SPY & MOBILE DRAWER
+         ---------------------------------------------------------------------- */
+      const header = document.getElementById('siteHeader');
+      const hamburgerBtn = document.getElementById('hamburgerBtn');
+      const mobileDrawer = document.getElementById('mobileDrawer');
+      const desktopNavLinks = Array.from(document.querySelectorAll('#desktopNavList .nav-link'));
+      const mobileNavLinks = Array.from(document.querySelectorAll('#mobileNavList .mobile-drawer__link'));
+      const allTrackedSections = Array.from(document.querySelectorAll('main section[data-nav-section]'));
+      const drawerAllLinks = mobileDrawer.querySelectorAll('a');
+
+      let isClickScrolling = false;
+      let clickScrollTimer = null;
+
+      /**
+       * Synchronizes the `.active` class across both desktop and mobile nav links
+       * so only one navigation item is highlighted at any time.
+       */
+      function setActiveNavLink(targetKey) {
+        desktopNavLinks.forEach((link) => {
+          const isMatch = link.getAttribute('data-nav-target') === targetKey;
+          link.classList.toggle('active', isMatch);
+          if (isMatch) {
+            link.setAttribute('aria-current', 'page');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+
+        mobileNavLinks.forEach((link) => {
+          const isMatch = link.getAttribute('data-nav-target') === targetKey;
+          link.classList.toggle('active', isMatch);
+          if (isMatch) {
+            link.setAttribute('aria-current', 'page');
+          } else {
+            link.removeAttribute('aria-current');
+          }
+        });
+      }
+
+      /**
+       * Calculates which section is currently in focus using header height + viewport anchor.
+       */
+      function updateScrollSpy() {
+        if (isClickScrolling) return;
+
+        const scrollY = window.scrollY || window.pageYOffset;
+        const headerHeight = header.offsetHeight || 84;
+        const viewportHeight = window.innerHeight;
+        const docHeight = document.documentElement.scrollHeight;
+
+        // 1. Top of page always highlights Home
+        if (scrollY < 80) {
+          setActiveNavLink('home');
+          return;
+        }
+
+        // 2. Bottom of page always highlights Contact
+        if (scrollY + viewportHeight >= docHeight - 24) {
+          setActiveNavLink('contact');
+          return;
+        }
+
+        // 3. Evaluate section boundaries relative to an activation line below the sticky header
+        const activationLine = scrollY + headerHeight + viewportHeight * 0.24;
+        let currentSectionKey = 'home';
+
+        for (let i = 0; i < allTrackedSections.length; i++) {
+          const section = allTrackedSections[i];
+          const sectionTop = section.offsetTop;
+          if (activationLine >= sectionTop) {
+            currentSectionKey = section.getAttribute('data-nav-section');
+          } else {
+            break;
+          }
+        }
+
+        setActiveNavLink(currentSectionKey);
+      }
+
+      function handleScroll() {
+        if (window.scrollY > 48) {
+          header.classList.add('is-scrolled');
+        } else {
+          header.classList.remove('is-scrolled');
+        }
+        updateScrollSpy();
+      }
+
+      let scrollTicking = false;
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (!scrollTicking) {
+            window.requestAnimationFrame(() => {
+              handleScroll();
+              scrollTicking = false;
+            });
+            scrollTicking = true;
+          }
+        },
+        { passive: true }
+      );
+
+      window.addEventListener('resize', updateScrollSpy, { passive: true });
+
+      // Smooth anchor navigation with immediate active-state lock (prevents flicker)
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener('click', (e) => {
+          const href = anchor.getAttribute('href');
+          if (!href || href === '#') return;
+          const targetEl = document.querySelector(href);
+          if (!targetEl) return;
+
+          e.preventDefault();
+
+          const navTarget =
+            anchor.getAttribute('data-nav-target') ||
+            targetEl.getAttribute('data-nav-section');
+
+          if (navTarget) {
+            setActiveNavLink(navTarget);
+            isClickScrolling = true;
+            window.clearTimeout(clickScrollTimer);
+            clickScrollTimer = window.setTimeout(() => {
+              isClickScrolling = false;
+              updateScrollSpy();
+            }, 950);
+          }
+
+          const headerOffset = href === '#home' ? 0 : (header.offsetHeight || 80) - 1;
+          const targetTop = targetEl.getBoundingClientRect().top + window.scrollY - headerOffset;
+
+          window.scrollTo({
+            top: Math.max(0, targetTop),
+            behavior: 'smooth'
+          });
+
+          if (history.pushState) {
+            history.pushState(null, '', href);
+          }
+        });
+      });
+
+      // Initialize header & active nav link on load
+      handleScroll();
+
+      function toggleMobileMenu(forceClose = false) {
+        const isOpen = forceClose ? false : hamburgerBtn.getAttribute('aria-expanded') !== 'true';
+        hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
+        mobileDrawer.classList.toggle('is-open', isOpen);
+        mobileDrawer.setAttribute('aria-hidden', String(!isOpen));
+        document.body.style.overflow = isOpen ? 'hidden' : '';
+      }
+
+      hamburgerBtn.addEventListener('click', () => toggleMobileMenu());
+      drawerAllLinks.forEach((link) => {
+        link.addEventListener('click', () => toggleMobileMenu(true));
+      });
+
+      /* ----------------------------------------------------------------------
+         2. INTERSECTION OBSERVER SCROLL REVEALS
+         ---------------------------------------------------------------------- */
+      const revealEls = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver(
+          (entries, observer) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.14, rootMargin: '0px 0px -40px 0px' }
+        );
+        revealEls.forEach((el) => revealObserver.observe(el));
+      } else {
+        revealEls.forEach((el) => el.classList.add('is-visible'));
+      }
+
+      /* ----------------------------------------------------------------------
+         3. INTERACTIVE MENU CATEGORY FILTERING
+         ---------------------------------------------------------------------- */
+      const menuTabs = document.querySelectorAll('.menu-tab');
+      const menuItems = document.querySelectorAll('.menu-item');
+
+      menuTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          const category = tab.getAttribute('data-filter');
+
+          menuTabs.forEach((t) => {
+            t.classList.remove('is-active');
+            t.setAttribute('aria-selected', 'false');
+          });
+          tab.classList.add('is-active');
+          tab.setAttribute('aria-selected', 'true');
+
+          menuItems.forEach((item) => {
+            const itemCat = item.getAttribute('data-category');
+            const matches = category === 'all' || itemCat === category;
+            item.classList.toggle('is-hidden', !matches);
+          });
+
+          // Recalculate section positions after filtering changes document height
+          window.requestAnimationFrame(updateScrollSpy);
+        });
+      });
+
+      /* ----------------------------------------------------------------------
+         4. TASTING MENU MODAL (VIEW / PRINT PDF)
+         ---------------------------------------------------------------------- */
+      const tastingModal = document.getElementById('tastingModal');
+      const openTastingBtn = document.getElementById('openTastingBtn');
+      const closeTastingBtn = document.getElementById('closeTastingBtn');
+      const tastingReserveLink = document.getElementById('tastingReserveLink');
+
+      function openTastingModal() {
+        tastingModal.classList.add('is-open');
+        tastingModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        closeTastingBtn.focus();
+      }
+
+      function closeTastingModal() {
+        tastingModal.classList.remove('is-open');
+        tastingModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      openTastingBtn.addEventListener('click', openTastingModal);
+      closeTastingBtn.addEventListener('click', closeTastingModal);
+      tastingReserveLink.addEventListener('click', closeTastingModal);
+      tastingModal.addEventListener('click', (e) => {
+        if (e.target === tastingModal) closeTastingModal();
+      });
+
+      /* ----------------------------------------------------------------------
+         5. KEYBOARD-ACCESSIBLE GALLERY LIGHTBOX
+         ---------------------------------------------------------------------- */
+      const galleryItems = Array.from(document.querySelectorAll('.gallery-item'));
+      const lightboxModal = document.getElementById('lightboxModal');
+      const lightboxImg = document.getElementById('lightboxImg');
+      const lightboxCaption = document.getElementById('lightboxCaption');
+      const lightboxCounter = document.getElementById('lightboxCounter');
+      const closeLightboxBtn = document.getElementById('closeLightboxBtn');
+      const lightboxPrev = document.getElementById('lightboxPrev');
+      const lightboxNext = document.getElementById('lightboxNext');
+
+      let currentGalleryIndex = 0;
+
+      const galleryData = galleryItems.map((item) => {
+        const img = item.querySelector('img');
+        const title = item.querySelector('.gallery-item__title');
+        return {
+          src: img.getAttribute('src'),
+          alt: img.getAttribute('alt'),
+          caption: title ? title.textContent : ''
+        };
+      });
+
+      function renderLightbox(index) {
+        currentGalleryIndex = (index + galleryData.length) % galleryData.length;
+        const data = galleryData[currentGalleryIndex];
+        lightboxImg.src = data.src;
+        lightboxImg.alt = data.alt;
+        lightboxCaption.textContent = data.caption;
+        lightboxCounter.textContent =
+          String(currentGalleryIndex + 1).padStart(2, '0') +
+          ' / ' +
+          String(galleryData.length).padStart(2, '0');
+      }
+
+      function openLightbox(index) {
+        renderLightbox(index);
+        lightboxModal.classList.add('is-open');
+        lightboxModal.setAttribute('aria-hidden', 'false');
+        document.body.style.overflow = 'hidden';
+        closeLightboxBtn.focus();
+      }
+
+      function closeLightbox() {
+        lightboxModal.classList.remove('is-open');
+        lightboxModal.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+      }
+
+      galleryItems.forEach((item, idx) => {
+        item.addEventListener('click', () => openLightbox(idx));
+        item.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openLightbox(idx);
+          }
+        });
+      });
+
+      closeLightboxBtn.addEventListener('click', closeLightbox);
+      lightboxPrev.addEventListener('click', () => renderLightbox(currentGalleryIndex - 1));
+      lightboxNext.addEventListener('click', () => renderLightbox(currentGalleryIndex + 1));
+      lightboxModal.addEventListener('click', (e) => {
+        if (e.target === lightboxModal) closeLightbox();
+      });
+
+      /* Global Keyboard Controls for Modals & Drawer */
+      document.addEventListener('keydown', (e) => {
+        if (lightboxModal.classList.contains('is-open')) {
+          if (e.key === 'Escape') closeLightbox();
+          if (e.key === 'ArrowLeft') renderLightbox(currentGalleryIndex - 1);
+          if (e.key === 'ArrowRight') renderLightbox(currentGalleryIndex + 1);
+        } else if (tastingModal.classList.contains('is-open')) {
+          if (e.key === 'Escape') closeTastingModal();
+        } else if (mobileDrawer.classList.contains('is-open')) {
+          if (e.key === 'Escape') toggleMobileMenu(true);
+        }
+      });
+
+      /* ----------------------------------------------------------------------
+         6. GUEST TESTIMONIAL CAROUSEL
+         ---------------------------------------------------------------------- */
+      const slides = document.querySelectorAll('.testimonial-slide');
+      const dots = document.querySelectorAll('.testimonial-dot');
+      const prevTestBtn = document.getElementById('prevTestimonial');
+      const nextTestBtn = document.getElementById('nextTestimonial');
+      let activeSlide = 0;
+
+      function showTestimonial(index) {
+        activeSlide = (index + slides.length) % slides.length;
+        slides.forEach((slide, i) => {
+          slide.classList.toggle('is-active', i === activeSlide);
+        });
+        dots.forEach((dot, i) => {
+          dot.classList.toggle('is-active', i === activeSlide);
+        });
+      }
+
+      prevTestBtn.addEventListener('click', () => showTestimonial(activeSlide - 1));
+      nextTestBtn.addEventListener('click', () => showTestimonial(activeSlide + 1));
+      dots.forEach((dot, idx) => {
+        dot.addEventListener('click', () => showTestimonial(idx));
+      });
+
+      /* ----------------------------------------------------------------------
+         7. RESERVATION FORM VALIDATION & FRONTEND CONFIRMATION
+         ---------------------------------------------------------------------- */
+      const resForm = document.getElementById('reservationForm');
+      const resConfirmation = document.getElementById('resConfirmation');
+      const resSummary = document.getElementById('resSummary');
+      const resetReservationBtn = document.getElementById('resetReservationBtn');
+      const resDateInput = document.getElementById('resDate');
+
+      const todayISO = new Date().toISOString().split('T')[0];
+      if (resDateInput) {
+        resDateInput.setAttribute('min', todayISO);
+      }
+
+      function setFieldError(id, message) {
+        const input = document.getElementById(id);
+        const errEl = document.getElementById('err-' + id);
+        if (!input || !errEl) return;
+        errEl.textContent = message;
+        input.classList.toggle('has-error', Boolean(message));
+      }
+
+      resForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById('guestName').value.trim();
+        const phone = document.getElementById('guestPhone').value.trim();
+        const email = document.getElementById('guestEmail').value.trim();
+        const guests = document.getElementById('guestCount').value;
+        const date = document.getElementById('resDate').value;
+        const time = document.getElementById('resTime').value;
+        const notes = document.getElementById('specialRequests').value.trim();
+
+        let isValid = true;
+
+        if (name.length < 2) {
+          setFieldError('guestName', 'Please enter your full name.');
+          isValid = false;
+        } else {
+          setFieldError('guestName', '');
+        }
+
+        const phoneClean = phone.replace(/[\s\-()+]/g, '');
+        if (phoneClean.length < 7 || !/^\d+$/.test(phoneClean)) {
+          setFieldError('guestPhone', 'Please provide a valid contact telephone number.');
+          isValid = false;
+        } else {
+          setFieldError('guestPhone', '');
+        }
+
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+          setFieldError('guestEmail', 'Please enter a valid email address.');
+          isValid = false;
+        } else {
+          setFieldError('guestEmail', '');
+        }
+
+        if (!guests) {
+          setFieldError('guestCount', 'Please select the number of guests.');
+          isValid = false;
+        } else {
+          setFieldError('guestCount', '');
+        }
+
+        if (!date || date < todayISO) {
+          setFieldError('resDate', 'Please select an upcoming reservation date.');
+          isValid = false;
+        } else {
+          setFieldError('resDate', '');
+        }
+
+        if (!time) {
+          setFieldError('resTime', 'Please choose a preferred seating time.');
+          isValid = false;
+        } else {
+          setFieldError('resTime', '');
+        }
+
+        if (!isValid) return;
+
+        resSummary.innerHTML = '';
+        const details = [
+          ['Guest', name],
+          ['Party Size', guests],
+          ['Date & Time', `${date} at ${time}`],
+          ['Contact', `${phone} | ${email}`],
+          ['Notes', notes || 'None specified']
+        ];
+
+        details.forEach(([label, val]) => {
+          const p = document.createElement('p');
+          const strong = document.createElement('strong');
+          strong.style.color = '#C5A46D';
+          strong.textContent = label + ': ';
+          p.appendChild(strong);
+          p.appendChild(document.createTextNode(val));
+          resSummary.appendChild(p);
+        });
+
+        resForm.style.display = 'none';
+        resConfirmation.classList.add('is-visible');
+      });
+
+      resetReservationBtn.addEventListener('click', () => {
+        resConfirmation.classList.remove('is-visible');
+        resForm.style.display = 'block';
+        resForm.reset();
+      });
+
+      /* ----------------------------------------------------------------------
+         8. BACK TO TOP & FOOTER YEAR
+         ---------------------------------------------------------------------- */
+      const backToTopBtn = document.getElementById('backToTopBtn');
+      backToTopBtn.addEventListener('click', () => {
+        setActiveNavLink('home');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      const yearSpan = document.getElementById('currentYear');
+      if (yearSpan) {
+        yearSpan.textContent = String(new Date().getFullYear());
+      }
+    })();
+  </script>
+</body>
+</html>
